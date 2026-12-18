@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONG TRỌ - Chi tiết phòng</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="#"><img class="logo-icon" src="data:image/png;base64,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" alt="Logo Ong Trọ"> ONG TRỌ</a>
+    <nav class="menu">
+      <a class="active" href="#">Trang chủ</a>
+      <a href="#">Danh sách phòng</a>
+      <a href="#">Đăng phòng</a>
+      <a href="#">Yêu thích</a>
+      <a href="#">Chống lừa cọc</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Yêu thích">♡</button>
+      <button class="btn" type="button">Đăng tin</button>
+      <button class="btn btn-light" type="button">Đăng ký</button>
+      <button class="btn btn-light" type="button">Đăng nhập</button>
+    </div>
+  </div>
+</header>
+
+<main class="container page">
+  <section class="gallery">
+    <div class="main-photo" id="mainPhoto">
+      <span class="verified-badge">✓ Đáng tin</span>
+      <div class="photo-text">
+        <strong id="mainPhotoTitle">Ảnh phòng chính</strong>
+        <span id="mainPhotoSub">Ảnh minh họa — phòng khách và mặt tiền</span>
+      </div>
+      <span class="photo-count" id="photoCount">▣ 1/5</span>
+    </div>
+    <div class="thumbs">
+      <button class="thumb active" type="button" data-title="Ảnh 1" data-count="▣ 2/5">Ảnh 1</button>
+      <button class="thumb" type="button" data-title="Ảnh 2" data-count="▣ 3/5">Ảnh 2</button>
+      <button class="thumb" type="button" data-title="Ảnh 3" data-count="▣ 4/5">Ảnh 3</button>
+      <button class="thumb" type="button" data-title="Ảnh 4" data-count="▣ 5/5">Ảnh 4</button>
+    </div>
+  </section>
+
+  <section class="room-head">
+    <h1>Phòng trọ 25m² gần IUH — 3.500.000đ/tháng</h1>
+    <div class="price-row">
+      <p class="price">3.500.000đ/tháng</p>
+      <span class="sample-badge">Nội dung mẫu</span>
+    </div>
+    <p class="address">Địa chỉ: Hẻm 123, đường Nguyễn Văn Nghi, phường 7, Gò Vấp, TP.HCM</p>
+    <div class="info-grid">
+      <div><span>Diện tích</span><strong>25m²</strong></div>
+      <div><span>Điện</span><strong>3.500đ/kWh</strong></div>
+      <div><span>Nước</span><strong>25.000đ/m³</strong></div>
+      <div><span>Tiền cọc</span><strong>1 tháng</strong></div>
+      <div><span>Ở được</span><strong>2–3 người</strong></div>
+    </div>
+    <p class="note">* Các con số trên là số mẫu.</p>
+  </section>
+
+  <section class="card">
+    <h2>Điểm tin cậy</h2>
+    <div class="score-layout">
+      <div class="score-box">
+        <p><strong>8.5</strong> <span>/10</span></p>
+        <span class="good-badge">Tin cậy cao</span>
+      </div>
+      <div class="score-detail">
+        <div class="score-bar"><div></div></div>
+        <ul class="check-list">
+          <li>Ảnh thật — đã đối chiếu với ảnh thực tế của phòng.</li>
+          <li>Giá khớp với mặt bằng giá thị trường khu vực.</li>
+          <li>Chủ nhà đã xác minh danh tính.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kiểm chứng tin đăng</h2>
+    <ul class="check-list">
+      <li>Ảnh chụp thật — không dùng ảnh mạng.</li>
+      <li>Địa chỉ có thật — đã kiểm tra trên bản đồ.</li>
+      <li>Giá không đổi khi ký hợp đồng.</li>
+    </ul>
+    <p class="feedback-title">Phản hồi kiểm chứng:</p>
+    <p class="feedback">“Đã có sinh viên tới xem và xác nhận phòng đúng như ảnh, ngày 05/12/2026.” — Đội kiểm chứng</p>
+  </section>
+
+  <section class="phone-box">
+    <button class="btn btn-full" id="showPhoneBtn" type="button">Xem số chủ nhà</button>
+    <p class="phone" id="phoneText"></p>
+    <p class="warning">Lưu ý: Chỉ liên hệ qua số điện thoại hiển thị. Không chuyển cọc trước khi xem phòng trực tiếp.</p>
+  </section>
+
+  <section class="card">
+    <h2>Nhận xét từ sinh viên đã thuê</h2>
+    <div class="review-grid" id="reviewList">
+      <article class="review">
+        <p><strong>Minh Anh</strong> <span class="stars">★★★★★</span></p>
+        <p>Phòng sạch sẽ, đúng như ảnh, chủ nhà dễ chịu. Điện nước rõ ràng, không phí ẩn.</p>
+      </article>
+      <article class="review">
+        <p><strong>Quốc Bảo</strong> <span class="stars">★★★★☆</span></p>
+        <p>Gần trường, đi bộ 10 phút là tới. Hẻm hơi nhỏ nhưng yên tĩnh, an ninh tốt.</p>
+      </article>
+    </div>
+    <form class="review-form" id="reviewForm">
+      <input id="reviewText" type="text" placeholder="Viết nhận xét của bạn..." required>
+      <button class="btn" type="submit">Gửi nhận xét</button>
+    </form>
+  </section>
+
+
+  <section class="card">
+    <h2>Bản đồ &amp; khoảng cách tới IUH</h2>
+    <div class="map-box">
+      <span class="map-dot"></span>
+      <strong>Vị trí phòng</strong>
+      <span>Bản đồ minh họa — khu vực phường 7, Gò Vấp</span>
+    </div>
+    <div class="distance-list">
+      <span>IUH — 1,2 km • 5 phút xe máy</span>
+      <span>Chợ Gò Vấp — 800 m</span>
+      <span>Trạm xe buýt — 300 m</span>
+    </div>
+    <p class="note">Khoảng cách ước tính — số mẫu.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tính tổng chi phí mỗi tháng</h2>
+    <div class="cost-row"><span>Tiền phòng</span><strong>3.500.000đ</strong></div>
+    <div class="cost-row"><span>Tiền điện (ước tính)</span><strong>~200.000đ</strong></div>
+    <div class="cost-row"><span>Tiền nước (ước tính)</span><strong>~75.000đ</strong></div>
+    <div class="cost-row"><span>Wifi</span><strong>100.000đ</strong></div>
+    <div class="cost-row total-row"><span>Tổng ước tính</span><strong>~3.875.000đ/tháng</strong></div>
+    <p class="note">Số mẫu — điện nước tính theo mức dùng trung bình 1 tháng.</p>
+  </section>
+
+  <section class="card">
+    <h2>Đặt lịch xem phòng</h2>
+    <form id="bookingForm">
+      <div class="booking-grid">
+        <label>Ngày xem
+          <input id="bookingDate" type="date" value="2026-12-12" required>
+        </label>
+        <label>Giờ xem
+          <input id="bookingTime" type="time" value="09:00" required>
+        </label>
+      </div>
+      <button class="btn btn-full" type="submit">Đặt lịch xem phòng</button>
+    </form>
+    <p class="message" id="bookingMessage"></p>
+    <p class="note">Chủ nhà xác nhận trong 2 giờ.</p>
+  </section>
+
+  <section class="card">
+    <h2>Lịch sử tin &amp; cảnh báo an toàn</h2>
+    <ul class="check-list">
+      <li>Đăng ngày 02/12/2026</li>
+      <li>Giá không đổi từ lúc đăng</li>
+      <li>Chưa từng bị báo cáo</li>
+    </ul>
+    <div class="tag-list">
+      <span>Chủ nhà đã xác minh</span>
+      <span>Không yêu cầu cọc trước</span>
+      <span>Có hợp đồng rõ ràng</span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="#"><img class="logo-icon" src="data:image/png;base64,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" alt="Logo Ong Trọ"> ONG TRỌ</a>
+      <p>Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, làm rõ tin nào đáng tin trước khi bạn đặt cọc.</p>
+    </div>
+    <div>
+      <h3>QUY ĐỊNH</h3>
+      <a href="#">Quy chế đăng tin</a>
+      <a href="#">Tiêu chí gắn nhãn tin cậy</a>
+      <a href="#">Chính sách bảo lưu giá</a>
+      <a href="#">Duyệt tin</a>
+    </div>
+    <div>
+      <h3>HƯỚNG DẪN</h3>
+      <a href="#">Hướng dẫn chống lừa cọc</a>
+      <a href="#">Cách đọc nhãn kiểm chứng</a>
+      <a href="#">Hướng dẫn đăng tin</a>
+    </div>
+    <div>
+      <h3>KHU VỰC</h3>
+      <p>Gò Vấp, TP. Hồ Chí Minh</p>
+      <p>Quanh ĐH Công nghiệp TP.HCM</p>
+      <p>6 phường: Hạnh Thông, An Nhơn, Gò Vấp, Thông Tây Hội, An Hội Tây, An Hội Đông</p>
+    </div>
+  </div>
+  <div class="container copyright">Copyright © 2026 Ong Trọ</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
