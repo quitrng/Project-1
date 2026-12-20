@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng tin phòng trọ | Ong Trọ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <a class="logo" href="index.html" aria-label="Ong Trọ — trang chủ">
+        <img class="logo__img" src="images/logo.png" alt="" width="46" height="46">
+        <span class="logo__name">ONG TRỌ</span>
+      </a>
+      <nav class="nav" aria-label="Mục chính">
+        <a class="nav__item" href="index.html">Trang chủ</a>
+        <a class="nav__item" href="danh-sach-phong.html">Danh sách phòng</a>
+        <a class="nav__item nav__item--active" href="dang-tin.html">Đăng phòng</a>
+        <a class="nav__item" href="yeu-thich.html">Yêu thích</a>
+        <a class="nav__item" href="chong-lua-coc.html">Chống lừa cọc</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" type="button" aria-label="Thông báo">
+          <img src="images/bell.svg" alt="" width="21" height="21">
+        </button>
+        <a class="icon-btn" href="yeu-thich.html" aria-label="Tin đã lưu">
+          <img src="images/heart.svg" alt="" width="21" height="21">
+        </a>
+        <a class="btn btn--primary" href="dang-tin.html">Đăng tin</a>
+        <a class="btn" href="dang-ky.html">Đăng ký</a>
+        <a class="btn" href="dang-nhap.html" id="authBtn">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-col">
+      <a class="back-btn" href="index.html">← Về trang chủ</a>
+      <section class="form-card">
+        <div class="form-card__head">
+          <h1 class="form-card__title">Đăng tin phòng trọ</h1>
+          <p class="form-card__sub">Tin mới sẽ gắn nhãn “Cập nhật sau” cho tới khi kiểm chứng xong.</p>
+        </div>
+        <form class="post-form" id="postForm">
+          <div class="field field--full">
+            <label for="postName">Tên phòng *</label>
+            <input id="postName" name="tenPhong" type="text" placeholder="Ví dụ: Phòng trọ Hạnh Thông 3" required>
+          </div>
+          <div class="field">
+            <label for="postWard">Phường *</label>
+            <select id="postWard" name="phuong" required>
+              <option>Hạnh Thông</option>
+              <option>An Nhơn</option>
+              <option>Gò Vấp</option>
+              <option>Thông Tây Hội</option>
+              <option>An Hội Tây</option>
+              <option>An Hội Đông</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="postAddress">Địa chỉ *</label>
+            <input id="postAddress" name="diaChi" type="text" placeholder="Số nhà,...." required>
+          </div>
+          <div class="field">
+            <label for="postPrice">Giá thuê / tháng (đ) *</label>
+            <input id="postPrice" name="gia" type="number" min="0" step="1000" placeholder="3.000.000" required>
+          </div>
+          <div class="field">
+            <label for="postArea">Diện tích (m²) *</label>
+            <input id="postArea" name="dienTich" type="number" min="1" placeholder="20" required>
+          </div>
+          <div class="field">
+            <label for="postPhone">Số điện thoại chủ nhà *</label>
+            <input id="postPhone" name="sdtChuNha" type="tel" placeholder="09xx xxx xxx" required>
+          </div>
+          <div class="field">
+            <label for="postWifi">Phí wifi</label>
+            <select id="postWifi" name="phiWifi">
+              <option>Miễn phí</option>
+              <option>80.000đ/phòng</option>
+              <option>100.000đ/phòng</option>
+              <option selected>100.000đ/người</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="postElectric">Phí điện</label>
+            <input id="postElectric" name="phiDien" type="text" placeholder="3.500đ/kWh">
+          </div>
+          <div class="field">
+            <label for="postWater">Phí nước</label>
+            <input id="postWater" name="phiNuoc" type="text" placeholder="50.000đ/người">
+          </div>
+          <div class="field">
+            <label for="postParking">Phí giữ xe</label>
+            <input id="postParking" name="phiGiuXe" type="text" placeholder="100.000đ/xe">
+          </div>
+          <div class="field field--full">
+            <label for="postPhotos">Ảnh thật của phòng *</label>
+            <div class="upload">
+              <div class="upload__pick">
+                <button class="btn" type="button" id="pickPhotos">Chọn ảnh</button>
+                <span class="upload__hint">Tối đa 6 ảnh, chụp đúng phòng đang cho thuê.</span>
+              </div>
+              <input id="postPhotos" type="file" accept="image/*" multiple hidden>
+              <p class="upload__error" id="photoError" role="alert" hidden></p>
+              <div class="upload__list" id="photoList" hidden></div>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="postDesc">Mô tả chi tiết *</label>
+            <div class="textarea-box">
+              <textarea id="postDesc" name="moTa" maxlength="500" placeholder="Ví dụ: Phòng thoáng mát, có ban công,..." required></textarea>
+              <span class="textarea-box__count" id="descCount">0/500</span>
+            </div>
+          </div>
+          <div class="field field--full">
+            <button class="btn btn--primary btn--submit" type="submit">Đăng tin</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="index.html" aria-label="Ong Trọ — trang chủ">
+            <img class="logo__img" src="images/logo.png" alt="" width="48" height="48">
+            <span class="logo__name">ONG TRỌ</span>
+          </a>
+          <p>Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, làm rõ tin nào đáng tin trước khi bạn đặt cọc.</p>
+        </div>
+        <div>
+          <h3>QUY ĐỊNH</h3>
+          <ul>
+            <li>Quy chế đăng tin</li>
+            <li>Tiêu chí gắn nhãn tin cậy</li>
+            <li>Chính sách báo tin giả</li>
+            <li>Duyệt tin</li>
+          </ul>
+        </div>
+        <div>
+          <h3>HƯỚNG DẪN</h3>
+          <ul>
+            <li><a href="chong-lua-coc.html">Hướng dẫn chống lừa cọc</a></li>
+            <li>Cách đọc nhãn kiểm chứng</li>
+            <li><a href="dang-tin.html">Hướng dẫn đăng tin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>KHU VỰC</h3>
+          <ul>
+            <li>Gò Vấp, TP. Hồ Chí Minh</li>
+            <li>Quanh ĐH Công nghiệp TP.HCM</li>
+            <li>Các phường trong khu vực</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </div>
+  </footer>
+  <script src="dang-tin.js"></script>
+</body>
+</html>

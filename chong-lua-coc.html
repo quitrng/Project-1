@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chống lừa cọc | Ong Trọ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <a class="logo" href="index.html" aria-label="Ong Trọ — trang chủ">
+        <img class="logo__img" src="images/logo.png" alt="" width="46" height="46">
+        <span class="logo__name">ONG TRỌ</span>
+      </a>
+      <nav class="nav" aria-label="Mục chính">
+        <a class="nav__item" href="index.html">Trang chủ</a>
+        <a class="nav__item" href="danh-sach-phong.html">Danh sách phòng</a>
+        <a class="nav__item" href="dang-tin.html">Đăng phòng</a>
+        <a class="nav__item" href="yeu-thich.html">Yêu thích</a>
+        <a class="nav__item nav__item--active" href="chong-lua-coc.html">Chống lừa cọc</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" type="button" aria-label="Thông báo">
+          <img src="images/bell.svg" alt="" width="21" height="21">
+        </button>
+        <a class="icon-btn" href="yeu-thich.html" aria-label="Tin đã lưu">
+          <img src="images/heart.svg" alt="" width="21" height="21">
+        </a>
+        <a class="btn btn--primary" href="dang-tin.html">Đăng tin</a>
+        <a class="btn" href="dang-ky.html">Đăng ký</a>
+        <a class="btn" href="dang-nhap.html" id="authBtn">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+  <main class="guide">
+    <div class="guide__container">
+      <div class="guide__head">
+        <span class="guide__pill">CHỐNG LỪA CỌC</span>
+        <h1 class="guide__title">Hướng dẫn chống lừa cọc</h1>
+        <p class="guide__sub">Trước khi đặt cọc bất kỳ phòng nào, tự kiểm chứng bằng 4 bước này và nhớ nguyên tắc 3 Không.</p>
+      </div>
+      <div class="guide__body">
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h2 class="step__title">Xem phòng trực tiếp</h2>
+          <p class="step__text">Đến tận nơi xem phòng, đối chiếu ảnh trong tin với phòng thật. Hỏi người thuê cũ nếu gặp được, không xem qua ảnh và video gửi sẵn.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h2 class="step__title">Gặp đúng chủ nhà</h2>
+          <p class="step__text">Hỏi rõ người cho thuê là chủ nhà hay môi giới, xem giấy tờ nhà hoặc hợp đồng thuê gốc nếu là người cho thuê lại.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h2 class="step__title">Hỏi rõ mọi khoản phí</h2>
+          <p class="step__text">Giá thuê, điện, nước, wifi, giữ xe, tiền cọc mấy tháng — hỏi hết và ghi vào hợp đồng trước khi chuyển tiền.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">4</span>
+          <h2 class="step__title">Đọc kỹ hợp đồng</h2>
+          <p class="step__text">Chỉ chuyển cọc khi đã ký hợp đồng hoặc biên lai ghi rõ số tiền, ngày nhận phòng và điều kiện hoàn cọc.</p>
+        </li>
+      </ol>
+      <section class="rules">
+        <h2 class="rules__title">Nguyên tắc 3 Không</h2>
+        <ul class="rules__list">
+          <li><span class="rules__icon" aria-hidden="true">✕</span>Không chuyển cọc khi chưa xem phòng trực tiếp.</li>
+          <li><span class="rules__icon" aria-hidden="true">✕</span>Không chuyển tiền cho người chưa gặp mặt, chưa rõ là chủ nhà thật.</li>
+          <li><span class="rules__icon" aria-hidden="true">✕</span>Không tin giá rẻ bất thường mà giục cọc gấp để “giữ phòng”.</li>
+        </ul>
+        <p class="rules__note">Gặp tin có dấu hiệu trên, mở chi tiết phòng và bấm “Báo tin giả” để nhóm kiểm tra lại.</p>
+      </section>
+      </div>
+      <div class="guide__actions">
+        <a class="btn btn--primary btn--lg" href="danh-sach-phong.html">Xem phòng đáng tin</a>
+        <a class="btn btn--outline btn--lg" href="bao-tin-gia.html">Báo tin giả</a>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="index.html" aria-label="Ong Trọ — trang chủ">
+            <img class="logo__img" src="images/logo.png" alt="" width="48" height="48">
+            <span class="logo__name">ONG TRỌ</span>
+          </a>
+          <p>Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, làm rõ tin nào đáng tin trước khi bạn đặt cọc.</p>
+        </div>
+        <div>
+          <h3>QUY ĐỊNH</h3>
+          <ul>
+            <li>Quy chế đăng tin</li>
+            <li>Tiêu chí gắn nhãn tin cậy</li>
+            <li>Chính sách báo tin giả</li>
+            <li>Duyệt tin</li>
+          </ul>
+        </div>
+        <div>
+          <h3>HƯỚNG DẪN</h3>
+          <ul>
+            <li><a href="chong-lua-coc.html">Hướng dẫn chống lừa cọc</a></li>
+            <li>Cách đọc nhãn kiểm chứng</li>
+            <li><a href="dang-tin.html">Hướng dẫn đăng tin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>KHU VỰC</h3>
+          <ul>
+            <li>Gò Vấp, TP. Hồ Chí Minh</li>
+            <li>Quanh ĐH Công nghiệp TP.HCM</li>
+            <li>Các phường trong khu vực</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

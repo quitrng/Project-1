@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin đã lưu | Ong Trọ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <a class="logo" href="index.html" aria-label="Ong Trọ — trang chủ">
+        <img class="logo__img" src="images/logo.png" alt="" width="46" height="46">
+        <span class="logo__name">ONG TRỌ</span>
+      </a>
+
+      <nav class="nav" aria-label="Mục chính">
+        <a class="nav__item" href="index.html">Trang chủ</a>
+        <a class="nav__item" href="danh-sach-phong.html">Danh sách phòng</a>
+        <a class="nav__item" href="dang-tin.html">Đăng phòng</a>
+        <a class="nav__item nav__item--active" href="yeu-thich.html">Yêu thích</a>
+        <a class="nav__item" href="chong-lua-coc.html">Chống lừa cọc</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" type="button" aria-label="Thông báo">
+          <img src="images/bell.svg" alt="" width="21" height="21">
+        </button>
+        <a class="icon-btn" href="yeu-thich.html" aria-label="Tin đã lưu">
+          <img src="images/heart.svg" alt="" width="21" height="21">
+        </a>
+        <a class="btn btn--primary" href="dang-tin.html">Đăng tin</a>
+        <a class="btn" href="dang-ky.html">Đăng ký</a>
+        <a class="btn" href="dang-nhap.html" id="authBtn">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="fav">
+    <div class="fav__container">
+      <div class="fav__head">
+        <div>
+          <h1 class="fav__title">Tin đã lưu <span class="fav__arrow">›</span></h1>
+          <p class="fav__count" id="favPageCount">0 tin đã lưu</p>
+        </div>
+        <a class="btn" href="danh-sach-phong.html">Xem danh sách phòng</a>
+      </div>
+
+      <div class="cards" id="favList" hidden></div>
+
+      <div class="fav__empty" id="favEmpty">
+        <h2 class="fav__empty-title">Bạn chưa lưu tin nào</h2>
+        <p class="fav__empty-text">Bấm tim trên thẻ phòng để lưu lại, phòng đã lưu sẽ hiện ở trang này.</p>
+        <a class="btn btn--primary" href="danh-sach-phong.html">Xem danh sách phòng</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="index.html" aria-label="Ong Trọ — trang chủ">
+            <img class="logo__img" src="images/logo.png" alt="" width="48" height="48">
+            <span class="logo__name">ONG TRỌ</span>
+          </a>
+          <p>Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, làm rõ tin nào đáng tin trước khi bạn đặt cọc.</p>
+        </div>
+
+        <div>
+          <h3>QUY ĐỊNH</h3>
+          <ul>
+            <li>Quy chế đăng tin</li>
+            <li>Tiêu chí gắn nhãn tin cậy</li>
+            <li>Chính sách báo tin giả</li>
+            <li>Duyệt tin</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>HƯỚNG DẪN</h3>
+          <ul>
+            <li><a href="chong-lua-coc.html">Hướng dẫn chống lừa cọc</a></li>
+            <li>Cách đọc nhãn kiểm chứng</li>
+            <li><a href="dang-tin.html">Hướng dẫn đăng tin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>KHU VỰC</h3>
+          <ul>
+            <li>Gò Vấp, TP. Hồ Chí Minh</li>
+            <li>Quanh ĐH Công nghiệp TP.HCM</li>
+            <li>Các phường trong khu vực</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="yeu-thich.js"></script>
+</body>
+</html>
