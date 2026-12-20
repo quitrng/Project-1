@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách phòng - Ong Trọ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+        <div class="header__left">
+          <a class="header__logo" href="index.html">
+            <img class="header__icon" src="images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </a>
+          <nav>
+            <a href="index.html">Trang chủ</a>
+            <a  class="nav__active" href="danh-sach.html">Danh sách phòng</a>
+            <a href="/subpage/dang-tin.html">Đăng phòng</a>
+            <a href="/subpage/yeu-thich.html">Yêu thích</a>
+            <a href="/subpage/chong-lua-coc.html">Chống lừa cọc</a>
+          </nav>
+        </div>
+        <div class="header__right">
+          <a class="header__heart" href="../subpage/yeu-thich.html">
+            <img src="images/heart.svg" alt="Yêu thích" />
+          </a>
+          <a class="header__button container" href="danh-sach.html">
+            <span>Tìm phòng</span></a
+          >
+          <a
+            class="header__button header__button--light container"
+            href="dang-ky.html"
+          >
+            <span>Đăng ký</span>
+          </a>
+          <a
+            class="header__button header__button--light container"
+            href="dang-nhap.html"
+            ><span>Đăng nhập</span></a
+          >
+        </div>
+      </header>
+
+    <section class="page5">
+      <div class="page5__top">
+        <h2>Danh sách phòng <img src="images/arrow.svg" alt="arrow" /></h2>
+        <div class="page5__sort">
+          <select id="sortSelect">
+            <option>Mặc định</option>
+            <option>Giá tăng dần</option>
+            <option>Giá giảm dần</option>
+            <option>Gần IUH nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="page5__filter">
+        <a class="page5__pill page5__pill--active" href="#">Tất cả Gò Vấp</a>
+        <a class="page5__pill" href="#">Hạnh Thông</a>
+        <a class="page5__pill" href="#">An Nhơn</a>
+        <a class="page5__pill" href="#">Gò Vấp</a>
+        <a class="page5__pill" href="#">Thông Tây Hội</a>
+        <a class="page5__pill" href="#">An Hội Tây</a>
+        <a class="page5__pill" href="#">An Hội Đông</a>
+      </div>
+
+      <div class="page5__block" id="roomList">
+        <a class="page2__box" data-price="3" data-distance="0.8" data-score="88" href="../longpage/noi-dung-phong.html">
+          <div class="page2__img">
+            <img src="images/phong1.png" alt="Phòng trọ Hạnh Thông 1" />
+            <span class="page2__score">Đáng tin · 88 điểm</span>
+          </div>
+          <div class="page2__gap">
+            <h3>Phòng trọ Hạnh Thông 1 — máy lạnh, đi bộ ra IUH</h3>
+            <div class="page2__priceRow">
+              <span class="page2__price">3 triệu</span>
+              <span class="page2__area">22 m²</span>
+            </div>
+            <div class="page2__tags">
+              <span>Giường</span><span>Tủ quần áo</span>
+            </div>
+            <div class="page2__tags"><span>Cách IUH 0,8 km</span></div>
+            <p>Điện 3.500đ/kWh · Nước 25.000đ/người · Wifi miễn phí</p>
+            <p>Hẻm 12 đường Quang Trung, phường Hạnh Thông</p>
+          </div>
+          <div class="page2__bottom">
+            <span>Đăng hôm nay</span>
+            <button class="page2__heart" type="button">♡</button>
+          </div>
+        </a>
+
+        <a class="page2__box" data-price="3.8" data-distance="1.0" data-score="79" href="../longpage/noi-dung-phong.html">
+          <div class="page2__img">
+            <img src="images/phong3.png" alt="Phòng trọ An Hội Tây 1" />
+            <span class="page2__score">Đáng tin · 79 điểm</span>
+            <span class="page2__count">1 / 10</span>
+          </div>
+          <div class="page2__gap">
+            <h3>Phòng trọ An Hội Tây 1 — ở 2 người, chỗ để xe rộng</h3>
+            <div class="page2__priceRow">
+              <span class="page2__price">3,8 triệu</span>
+              <span class="page2__area">28 m²</span>
+            </div>
+            <div class="page2__tags">
+              <span>2 giường</span><span>Tủ quần áo</span>
+            </div>
+            <div class="page2__tags"><span>Cách IUH 1,0 km</span></div>
+            <p>Điện 3.500đ/kWh · Nước 25.000đ/người · Wifi 100.000đ/tháng</p>
+            <p>Hẻm 60 đường Thông Nhất, phường An Hội Tây</p>
+          </div>
+          <div class="page2__bottom">
+            <span>Đăng hôm nay</span>
+            <button class="page2__heart" type="button">♡</button>
+          </div>
+        </a>
+
+        <a class="page2__box" data-price="2.7" data-distance="0.9" data-score="82" href="../longpage/noi-dung-phong.html">
+          <div class="page2__img">
+            <img src="images/phong2.png" alt="Phòng trọ Hạnh Thông 2" />
+            <span class="page2__score">Đáng tin · 82 điểm</span>
+          </div>
+          <div class="page2__gap">
+            <h3>Phòng trọ Hạnh Thông 2 — yên tĩnh, gần IUH</h3>
+            <div class="page2__priceRow">
+              <span class="page2__price">2,7 triệu</span>
+              <span class="page2__area">19 m²</span>
+            </div>
+            <div class="page2__tags">
+              <span>Giường</span><span>Tủ quần áo</span>
+            </div>
+            <div class="page2__tags"><span>Cách IUH 0,9 km</span></div>
+            <p>Điện 3.500đ/kWh · Nước 20.000đ/người · Wifi miễn phí</p>
+            <p>Hẻm 27 đường Lê Văn Thọ, phường Hạnh Thông</p>
+          </div>
+          <div class="page2__bottom">
+            <span>Đăng hôm nay</span>
+            <button class="page2__heart" type="button">♡</button>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <div class="header__logo">
+            <img class="header__icon" src="images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </div>
+          <p>
+            Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, mọi bài đăng
+            đều do admin kiểm duyệt trước khi lên danh sách.
+          </p>
+        </div>
+        <div class="footer__column">
+          <h4>QUY ĐỊNH</h4>
+          <span>Quy chế đăng tin</span>
+          <span>Tiêu chí gắn nhãn</span>
+          <span>Chính sách báo tin giả</span>
+          <span>Duyệt tin</span>
+        </div>
+        <div class="footer__column">
+          <h4>HƯỚNG DẪN</h4>
+          <span>Hướng dẫn chống lừa cọc</span>
+          <span>Đáng tin · 88 điểm</span>
+          <span>Liên hệ admin đăng bài</span>
+        </div>
+        <div class="footer__column">
+          <h4>KHU VỰC</h4>
+          <span>Gò Vấp, TP. Hồ Chí Minh</span>
+          <span>Quanh ĐH Công nghiệp TP.HCM</span>
+          <span>Các phường trong khu vực</span>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+    <script src="danh-sach.js"></script>
+  </body>
+</html>

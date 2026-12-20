@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - Ong Trọ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header__left">
+        <a class="header__logo" href="index.html">
+          <img class="header__icon" src="images/logo.svg" alt="logo" />
+          <span>ONG TRỌ</span>
+        </a>
+        <nav>
+          <a class="nav__active" href="index.html">Trang chủ</a>
+          <a href="danh-sach.html">Danh sách phòng</a>
+          <a href="/subpage/dang-tin.html">Đăng phòng</a>
+          <a href="/subpage/yeu-thich.html">Yêu thích</a>
+          <a href="/subpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </nav>
+      </div>
+      <div class="header__right">
+        <a class="header__heart" href="../subpage/yeu-thich.html">
+          <img src="images/heart.svg" alt="Yêu thích" />
+        </a>
+        <a class="header__button container" href="danh-sach.html">
+          <span>Tìm phòng</span></a
+        >
+        <a
+          class="header__button header__button--light container"
+          href="dang-ky.html"
+        >
+          <span>Đăng ký</span>
+        </a>
+        <a
+          class="header__button header__button--light container"
+          href="dang-nhap.html"
+          ><span>Đăng nhập</span></a
+        >
+      </div>
+    </header>
+    <section class="page4">
+      <form class="page4__box" id="loginForm">
+        <a class="page4__logo" href="index.html">
+          <img src="images/logo.svg" alt="logo" />
+          <span>ONG TRỌ</span>
+        </a>
+        <h1>Đăng nhập</h1>
+        <p class="page4__desc">
+          Đăng nhập để lưu tin, viết đánh giá hoặc đăng phòng.
+        </p>
+
+        <div class="page4__field">
+          <label>Loại tài khoản</label>
+          <div class="page4__type">
+            <button
+              type="button"
+              id="studentButton"
+              class="page4__type--active"
+            >
+              Sinh viên
+            </button>
+            <button type="button" id="landlordButton" class="">Chủ nhà</button>
+          </div>
+        </div>
+
+        <div class="page4__field">
+          <label for="phoneInput">Số điện thoại *</label>
+          <input id="phoneInput" type="tel" placeholder="09xx xxx xxx" />
+        </div>
+
+        <div class="page4__field">
+          <label for="passwordInput">Mật khẩu *</label>
+          <input
+            id="passwordInput"
+            type="password"
+            placeholder="Ít nhất 6 ký tự"
+          />
+        </div>
+
+        <button class="page4__button container" type="submit">
+          <span>Đăng nhập</span>
+        </button>
+        <p class="page4__message" id="authMessage"></p>
+        <p class="page4__link">
+          Chưa có tài khoản? <a href="dang-ky.html">Đăng ký ngay</a>
+        </p>
+      </form>
+      <a class="page4__back" href="index.html">← Về trang chủ</a>
+    </section>
+    <footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <span class="header__logo">
+            <img class="header__icon" src="images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </span>
+          <p>
+            Ong Trọ — web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, mọi bài đăng
+            đều do admin kiểm duyệt trước khi lên danh sách.
+          </p>
+        </div>
+        <div class="footer__column">
+          <h4>QUY ĐỊNH</h4>
+          <span>Quy chế đăng tin</span>
+          <span>Tiêu chí gắn nhãn</span>
+          <span>Chính sách báo tin giả</span>
+          <span>Duyệt tin</span>
+        </div>
+        <div class="footer__column">
+          <h4>HƯỚNG DẪN</h4>
+          <span>Hướng dẫn chống lừa cọc</span>
+          <span>Cách đọc nhãn kiểm chứng</span>
+          <span>Hướng dẫn đăng tin</span>
+        </div>
+        <div class="footer__column">
+          <h4>KHU VỰC</h4>
+          <span>Gò Vấp, TP. Hồ Chí Minh</span>
+          <span>Quanh ĐH Công nghiệp TP.HCM</span>
+          <span
+            >6 phường: Hạnh Thông, An Nhơn, Gò Vấp, Thông Tây Hội, An Hội Tây,
+            An Hội Đông</span
+          >
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+    <script src="user.js"></script>
+  </body>
+</html>
