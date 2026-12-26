@@ -48,11 +48,13 @@ img {
 }
 
 header {
-  height: 65px;
+  min-height: 65px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 60px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 8px 24px;
   background-color: #ffffff;
   border-bottom: 1px solid var(--line-color);
 }
@@ -101,7 +103,6 @@ nav a {
 nav a:hover {
   color: var(--main-color);
 }
-
 
 .header__right {
   display: flex;
@@ -269,7 +270,6 @@ nav a:hover {
   outline: none;
 }
 
-
 .hero__button {
   width: 100px;
   height: 46px;
@@ -292,7 +292,6 @@ nav a:hover {
 .hero__button:hover {
   background-color: var(--sub-color);
 }
-
 
 .hero__pills {
   display: flex;
@@ -367,7 +366,7 @@ nav a:hover {
 }
 
 .page2__top {
-  width: 1000px;
+  width: min(1000px, 92%);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -389,7 +388,7 @@ nav a:hover {
 }
 
 .page2__block {
-  width: 1000px;
+  width: min(1000px, 92%);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -590,7 +589,7 @@ nav a:hover {
 }
 
 .page3__box {
-  width: 1000px;
+  width: min(1000px, 92%);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -765,8 +764,9 @@ nav a:hover {
 }
 
 .page5 {
-  width: 1000px;
+  width: min(1000px, 92%);
   margin: 0px auto;
+  text-align: center;
   padding: 40px 0px 60px;
   display: flex;
   flex-direction: column;
@@ -832,13 +832,14 @@ nav a:hover {
   gap: 16px;
 }
 
-
 footer {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 40px 0px 20px;
+  gap: 16px;
+  padding: 28px 16px 20px;
+  align-items: center;
+  text-align: center;
   background-color: #f9fafb;
   border-top: 1px solid var(--line-color);
 }
@@ -850,7 +851,8 @@ footer {
 }
 
 .footer__left {
-  width: 260px;
+  width: 320px;
+  align-items: center;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -881,8 +883,9 @@ footer {
 }
 
 .footer__bottom {
-  width: 1000px;
+  width: min(1000px, 92%);
   margin: 0px auto;
+  text-align: center;
   padding-top: 16px;
   border-top: 1px solid var(--line-color);
   font-size: 12px;
@@ -898,5 +901,127 @@ footer {
   color: var(--main-color);
 }
 
-
 a.page2__box { text-decoration: none; color: inherit; cursor: pointer; }
+
+body {
+  font-family: "Arimo", Arial, sans-serif;
+}
+.header__logo span {
+  background-color: transparent;
+  color: var(--main-color);
+}
+footer {
+  align-items: stretch;
+  text-align: left;
+  padding: 36px 24px 20px;
+}
+.footer__top {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.footer__left {
+  width: 300px;
+  align-items: flex-start;
+}
+.footer__column {
+  width: 240px;
+}
+.footer__column a {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-sub);
+  text-decoration: none;
+}
+.footer__column a:hover {
+  color: var(--main-color);
+}
+.footer__left p,
+.footer__column span {
+  font-size: 13px;
+  line-height: 20px;
+}
+.page2__img img,
+.card__photo img {
+  object-position: center;
+}
+@media (max-width: 700px) {
+  .footer__top {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+.page2__block {
+  align-items: stretch;
+}
+.page2__box {
+  height: auto;
+}
+.page2__box h3 {
+  min-height: 40px;
+}
+.page2__gap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.page2__img {
+  height: 160px;
+  flex-shrink: 0;
+}
+.page2__bottom {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-color);
+}
+
+body {
+  text-align: left;
+}
+.page5 {
+  text-align: left;
+}
+.page5__top {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.page5__filter {
+  justify-content: flex-start;
+}
+.page5__block {
+  justify-content: flex-start;
+}
+.page2__box,
+.page2__box h3,
+.page2__box p {
+  text-align: left;
+}
+.hero__search {
+  width: min(880px, 92%);
+}
+@media (max-width: 600px) {
+  .page2__box {
+    width: 100%;
+  }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-left: 32px;
+  padding-right: 32px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 700px) {
+  header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

@@ -18,9 +18,6 @@ tabs.forEach(function (tab) {
     if (loc === "gan-iuh") {
       title.textContent = "Phòng gần IUH";
     }
-    if (loc === "dang-tin") {
-      title.textContent = "Phòng Đáng tin";
-    }
     if (loc === "duoi-3-trieu") {
       title.textContent = "Phòng dưới 3 triệu";
     }
@@ -28,9 +25,6 @@ tabs.forEach(function (tab) {
     cards.forEach(function (card) {
       let show = true;
       if (loc === "gan-iuh" && Number(card.dataset.distance) > 1) {
-        show = false;
-      }
-      if (loc === "dang-tin" && Number(card.dataset.score) < 75) {
         show = false;
       }
       if (loc === "duoi-3-trieu" && Number(card.dataset.price) >= 3) {
@@ -48,7 +42,7 @@ const priceSelect = document.getElementById("priceSelect");
 const areaSelect = document.getElementById("areaSelect");
 searchForm.onsubmit = function (event) {
   event.preventDefault();
-  const keyword = searchInput.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const keyword = searchInput.value.toLowerCase();
   let found = 0;
   cards.forEach(function (card) {
     let show = true;
@@ -83,7 +77,7 @@ searchForm.onsubmit = function (event) {
   });
   document.getElementById("emptyMessage").style.display = found === 0 ? "" : "none";
   title.textContent = "Kết quả tìm kiếm";
-  document.querySelector(".page2").scrollIntoView({ behavior: "smooth" });
+  
 };
 
 const hearts = document.querySelectorAll(".page2__heart");
@@ -91,7 +85,7 @@ hearts.forEach(function (heart, index) {
   heart.onclick = function (event) {
     event.preventDefault();
     event.stopPropagation();
-    const card = heart.closest(".page2__box");
+    const card = heart.parentElement.parentElement;
     const phong = JSON.parse(localStorage.getItem("phong") || "[]");
     const yeuThich = JSON.parse(localStorage.getItem("yeuThich") || "[]");
     const nguoiDung = JSON.parse(localStorage.getItem("nguoiDung") || "null");
@@ -104,8 +98,11 @@ hearts.forEach(function (heart, index) {
       }
     });
     if (daLuu) {
-      const conLai = yeuThich.filter(function (item) {
-        return !(item.userId === userId && item.phongId === phongId);
+      const conLai = [];
+      yeuThich.forEach(function (item) {
+        if (!(item.userId === userId && item.phongId === phongId)) {
+          conLai.push(item);
+        }
       });
       localStorage.setItem("yeuThich", JSON.stringify(conLai));
       heart.textContent = "♡";
@@ -118,7 +115,7 @@ hearts.forEach(function (heart, index) {
       });
       phong.forEach(function (item) {
         if (item.id === phongId) {
-          item.anh = ["../quipage/images/phong" + (index + 1) + ".png"];
+          item.anh = ["../quipage/images/phong" + (index + 1) + ".jpg"];
           item.diaChi = ["Hẻm 12 đường Quang Trung", "Hẻm 27 đường Lê Văn Thọ", "Hẻm 60 đường Thống Nhất", "Hẻm 45 đường Nguyễn Oanh"][index];
         }
       });
@@ -131,9 +128,8 @@ hearts.forEach(function (heart, index) {
           dienTich: Number(card.dataset.area),
           diaChi: ["Hẻm 12 đường Quang Trung", "Hẻm 27 đường Lê Văn Thọ", "Hẻm 60 đường Thống Nhất", "Hẻm 45 đường Nguyễn Oanh"][index],
           phuong: card.dataset.ward,
-          diemTinCay: Number(card.dataset.score),
           trangThai: "DaDuyet",
-          anh: ["../quipage/images/phong" + (index + 1) + ".png"]
+          anh: ["../quipage/images/phong" + (index + 1) + ".jpg"]
         });
         localStorage.setItem("phong", JSON.stringify(phong));
       }
