@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tin đã lưu | Ong Trọ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+        <div class="header__left">
+          <a class="header__logo" href="../quipage/index.html">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </a>
+          <nav>
+            <a href="../quipage/index.html">Trang chủ</a>
+            <a href="../quipage/danh-sach.html">Danh sách phòng</a>
+            <a class="nav__active" href="../datpage/yeu-thich.html">Yêu thích</a>
+            <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+          </nav>
+        </div>
+        <div class="header__right">
+          <a class="header__heart" href="../datpage/yeu-thich.html">
+            <img src="../quipage/images/heart.svg" alt="Yêu thích" />
+          </a>
+          <a class="header__button header__center" href="../quipage/danh-sach.html">
+            <span>Tìm phòng</span></a
+          >
+          <a
+            class="header__button header__button--light header__center"
+            href="../quipage/dang-ky.html"
+          >
+            <span>Đăng ký</span>
+          </a>
+          <a
+            class="header__button header__button--light header__center"
+            href="../quipage/dang-nhap.html"
+            id="authBtn"
+            ><span>Đăng nhập</span></a
+          >
+        </div>
+      </header>
+
+    <main class="fav">
+      <div class="fav__container">
+        <div class="fav__head">
+          <div>
+            <h1 class="fav__title">
+              Tin đã lưu <span class="fav__arrow">›</span>
+            </h1>
+            <p class="fav__count" id="favPageCount">0 tin đã lưu</p>
+          </div>
+          <a class="btn" href="../quipage/danh-sach.html">Xem danh sách phòng</a>
+        </div>
+
+        <div class="cards" id="favList" hidden></div>
+
+        <div class="fav__empty" id="favEmpty">
+          <h2 class="fav__empty-title">Bạn chưa lưu tin nào</h2>
+          <p class="fav__empty-text">
+            Bấm tim trên thẻ phòng để lưu lại, phòng đã lưu sẽ hiện ở trang này.
+          </p>
+          <a class="btn btn--primary" href="../quipage/danh-sach.html"
+            >Xem danh sách phòng</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <span class="header__logo">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </span>
+          <p>Web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, TP. Hồ Chí Minh.</p>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN HỆ</h4>
+          <span>Hotline hỗ trợ: 0901 234 567</span>
+          <span>Email: hotro@ongtro.vn</span>
+          <span>Địa chỉ: Gần ĐH Công nghiệp TP.HCM, Gò Vấp</span>
+          <span>Giờ hỗ trợ: 8h - 21h hằng ngày</span>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN KẾT NHANH</h4>
+          <a href="../quipage/index.html">Trang chủ</a>
+          <a href="../quipage/danh-sach.html">Danh sách phòng</a>
+          <a href="../datpage/yeu-thich.html">Phòng yêu thích</a>
+          <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+
+    <script src="yeu-thich.js"></script>
+      <script src="../quipage/auth.js"></script>
+  </body>
+</html>
