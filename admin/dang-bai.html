@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin đăng bài | Ong Trọ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../datpage/style.css" />
+  </head>
+  <body>
+    <header>
+        <div class="header__left">
+          <a class="header__logo" href="../quipage/index.html">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </a>
+        </div>
+        <div class="header__right">
+          <span style="font-weight:700;color:var(--main-color)">Trang quản trị</span>
+          <a class="header__button header__center" href="../quipage/index.html">
+            <span>Xem trang web</span></a
+          >
+        </div>
+      </header>
+    <main class="page">
+      <div class="page-col">
+        <a class="back-btn" href="../quipage/index.html">← Về trang chủ</a>
+        <section class="form-card">
+          <div class="form-card__head">
+            <h1 class="form-card__title">Admin đăng bài phòng trọ</h1>
+            <p class="form-card__sub">
+              Trang nội bộ, không liên kết từ web công khai. Chủ trọ ký hợp đồng kiểm chứng với admin ngoài web, admin nhận thông tin phòng rồi đăng bài tại đây. 
+            </p>
+          </div>
+          <form class="post-form" id="postForm">
+            <div class="field field--full">
+              <label for="postName">Tên phòng *</label>
+              <input
+                id="postName"
+                name="tenPhong"
+                type="text"
+                value="Phòng trọ Hạnh Thông 5 — có gác, gần IUH" placeholder="Ví dụ: Phòng trọ Hạnh Thông 3"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="postWard">Phường *</label>
+              <select id="postWard" name="phuong" required>
+                <option>Hạnh Thông</option>
+                <option>An Nhơn</option>
+                <option>Gò Vấp</option>
+                <option>Thông Tây Hội</option>
+                <option>An Hội Tây</option>
+                <option>An Hội Đông</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="postAddress">Địa chỉ *</label>
+              <input
+                id="postAddress"
+                name="diaChi"
+                type="text"
+                value="Hẻm 99 đường Quang Trung" placeholder="Số nhà,...."
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="postPrice">Giá thuê / tháng (đ) *</label>
+              <input
+                id="postPrice"
+                name="gia"
+                type="number"
+                min="0"
+                step="1000"
+                value="3200000" placeholder="3.000.000"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="postArea">Diện tích (m²) *</label>
+              <input
+                id="postArea"
+                name="dienTich"
+                type="number"
+                min="1"
+                value="24" placeholder="20"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="postPhone">Số điện thoại chủ nhà *</label>
+              <input
+                id="postPhone"
+                name="sdtChuNha"
+                type="tel"
+                value="0901234567" placeholder="09xx xxx xxx"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="postWifi">Phí wifi</label>
+              <select id="postWifi" name="phiWifi">
+                <option selected>Miễn phí</option>
+                <option>80.000đ/phòng</option>
+                <option>100.000đ/phòng</option>
+                <option>100.000đ/người</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="postElectric">Phí điện</label>
+              <input
+                id="postElectric"
+                name="phiDien"
+                type="text"
+                value="3.500đ/kWh" placeholder="3.500đ/kWh"
+              />
+            </div>
+            <div class="field">
+              <label for="postWater">Phí nước</label>
+              <input
+                id="postWater"
+                name="phiNuoc"
+                type="text"
+                value="25.000đ/người" placeholder="50.000đ/người"
+              />
+            </div>
+            <div class="field">
+              <label for="postParking">Phí giữ xe</label>
+              <input
+                id="postParking"
+                name="phiGiuXe"
+                type="text"
+                value="100.000đ/xe" placeholder="100.000đ/xe"
+              />
+            </div>
+            <div class="field field--full">
+              <label for="postPhotos">Ảnh thật của phòng *</label>
+              <div class="upload">
+                <div class="upload__pick">
+                  <button class="btn" type="button" id="pickPhotos">
+                    Chọn ảnh
+                  </button>
+                  <span class="upload__hint"
+                    >Tối đa 6 ảnh, chụp đúng phòng đang cho thuê.</span
+                  >
+                </div>
+                <input
+                  id="postPhotos"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  hidden
+                />
+                <p
+                  class="upload__error"
+                  id="photoError"
+                  role="alert"
+                  hidden
+                ></p>
+                <div class="upload__list" id="photoList" hidden></div>
+              </div>
+            </div>
+            <div class="field field--full">
+              <label for="postDesc">Mô tả chi tiết *</label>
+              <div class="textarea-box">
+                <textarea
+                  id="postDesc"
+                  name="moTa"
+                  maxlength="500"
+                  placeholder="Ví dụ: Phòng thoáng mát, có ban công,..."
+                  required
+                >Phòng thoáng mát, có gác lửng, cửa sổ lớn, nhà vệ sinh riêng. Có sẵn giường, tủ quần áo, bàn học. Cách IUH khoảng 600m, hẻm yên tĩnh, giờ giấc tự do. Điện nước tính theo giá nhà nước, wifi miễn phí.</textarea>
+                <span class="textarea-box__count" id="descCount">0/500</span>
+              </div>
+            </div>
+            <div class="field field--full">
+              <button class="btn btn--primary btn--submit" type="submit">
+                Đăng tin
+              </button>
+            </div>
+          </form>
+          <h2 style="margin-top:32px">Bài đã đăng</h2>
+          <p class="form-card__sub">Bấm Sửa để đưa bài lên form chỉnh lại, bấm Xóa để gỡ bài khỏi web.</p>
+          <div id="postedList"></div>
+
+          <h2 style="margin-top:32px">Báo cáo tin giả</h2>
+          <p class="form-card__sub">Người thuê bấm "Báo tin không đúng sự thật" ở trang chi tiết thì báo cáo hiện ở đây cho admin kiểm tra.</p>
+          <div id="reportList"></div>
+
+          <h2 style="margin-top:32px">Lịch đặt xem phòng</h2>
+          <p class="form-card__sub">Người thuê đặt lịch xem phòng ở trang chi tiết thì lịch hiện ở đây.</p>
+          <div id="bookingList"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <span class="header__logo">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </span>
+          <p>Web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, TP. Hồ Chí Minh.</p>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN HỆ</h4>
+          <span>Hotline hỗ trợ: 0901 234 567</span>
+          <span>Email: hotro@ongtro.vn</span>
+          <span>Địa chỉ: Gần ĐH Công nghiệp TP.HCM, Gò Vấp</span>
+          <span>Giờ hỗ trợ: 8h - 21h hằng ngày</span>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN KẾT NHANH</h4>
+          <a href="../quipage/index.html">Trang chủ</a>
+          <a href="../quipage/danh-sach.html">Danh sách phòng</a>
+          <a href="../datpage/yeu-thich.html">Phòng yêu thích</a>
+          <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+    <script src="dang-bai.js"></script>
+  </body>
+</html>

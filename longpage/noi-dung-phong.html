@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONG TRỌ - Chi tiết phòng</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+        <div class="header__left">
+          <a class="header__logo" href="../quipage/index.html">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </a>
+          <nav>
+            <a href="../quipage/index.html">Trang chủ</a>
+            <a class="nav__active" href="../quipage/danh-sach.html">Danh sách phòng</a>
+            <a href="../datpage/yeu-thich.html">Yêu thích</a>
+            <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+          </nav>
+        </div>
+        <div class="header__right">
+          <a class="header__heart" href="../datpage/yeu-thich.html">
+            <img src="../quipage/images/heart.svg" alt="Yêu thích" />
+          </a>
+          <a class="header__button header__center" href="../quipage/danh-sach.html">
+            <span>Tìm phòng</span></a
+          >
+          <a
+            class="header__button header__button--light header__center"
+            href="../quipage/dang-ky.html"
+          >
+            <span>Đăng ký</span>
+          </a>
+          <a
+            class="header__button header__button--light header__center"
+            href="../quipage/dang-nhap.html"
+            id="authBtn"
+            ><span>Đăng nhập</span></a
+          >
+        </div>
+      </header>
+
+<main class="container page">
+  <section class="gallery">
+    <div class="main-photo" id="mainPhoto">
+      <img id="roomPhoto" src="../quipage/images/phong1.jpg" alt="Ảnh phòng" style="width:100%;height:100%;object-fit:cover;border-radius:12px" />
+      <span class="photo-count" id="photoCount">▣ 1/4</span>
+    </div>
+    <div class="thumbs">
+      <button class="thumb active" type="button" data-title="Ảnh 1" data-count="▣ 1/4" style="background-image:url(../quipage/images/phong1.jpg);background-size:cover;background-position:center;color:transparent">Ảnh 1</button>
+      <button class="thumb" type="button" data-title="Ảnh 2" data-count="▣ 2/4" style="background-image:url(../quipage/images/phong2.jpg);background-size:cover;background-position:center;color:transparent">Ảnh 2</button>
+      <button class="thumb" type="button" data-title="Ảnh 3" data-count="▣ 3/4" style="background-image:url(../quipage/images/phong3.jpg);background-size:cover;background-position:center;color:transparent">Ảnh 3</button>
+      <button class="thumb" type="button" data-title="Ảnh 4" data-count="▣ 4/4" style="background-image:url(../quipage/images/phong4.jpg);background-size:cover;background-position:center;color:transparent">Ảnh 4</button>
+    </div>
+  </section>
+
+  <section class="room-head">
+    <h1 id="roomName">Phòng trọ Hạnh Thông 1</h1>
+    <div class="price-row">
+      <p class="price" id="roomPrice">3.000.000đ/tháng</p>
+      
+    </div>
+    <p class="address" id="roomAddress">Địa chỉ: Hẻm 12 đường Quang Trung, phường Hạnh Thông, Gò Vấp, TP.HCM</p>
+    <div class="info-grid">
+      <div><span>Diện tích</span><strong id="roomArea">25m²</strong></div>
+      <div><span>Điện</span><strong id="roomElectric">3.500đ/kWh</strong></div>
+      <div><span>Nước</span><strong id="roomWater">25.000đ/m³</strong></div>
+      <div><span>Tiền cọc</span><strong>1 tháng</strong></div>
+      <div><span>Wifi</span><strong id="roomWifi">Miễn phí</strong></div>
+      <div><span>Cách IUH</span><strong id="roomDistance">0,8 km</strong></div>
+      <div><span>Ở được</span><strong>2–3 người</strong></div>
+    </div>
+    
+  </section>
+
+  <section class="card">
+    <h2>Mô tả phòng</h2>
+    <p id="roomDesc">Phòng thoáng mát, có sẵn giường, tủ quần áo, bàn học. Khu vực yên tĩnh, gần IUH, giờ giấc tự do.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kiểm chứng tin đăng</h2>
+    <ul class="check-list">
+      <li>Ảnh chụp thật — không dùng ảnh mạng.</li>
+      <li>Địa chỉ có thật — đã kiểm tra trên bản đồ.</li>
+      <li>Giá không đổi khi ký hợp đồng.</li>
+    </ul>
+    <p class="feedback-title">Phản hồi kiểm chứng:</p>
+    <p class="feedback">“Đã có sinh viên tới xem và xác nhận phòng đúng như ảnh, ngày 05/12/2026.” — Đội kiểm chứng</p>
+  </section>
+
+  <section class="phone-box">
+    <button class="btn btn-full" id="showPhoneBtn" type="button">Xem số chủ nhà</button>
+    <p class="phone" id="phoneText"></p>
+    <p class="warning">Lưu ý: Chỉ liên hệ qua số điện thoại hiển thị. Không chuyển cọc trước khi xem phòng trực tiếp.</p>
+  </section>
+
+  <section class="card">
+    <h2>Nhận xét từ sinh viên đã thuê</h2>
+    <div class="review-grid" id="reviewList">
+      <article class="review">
+        <p><strong>Minh Anh</strong> <span class="stars">★★★★★</span></p>
+        <p>Phòng sạch sẽ, đúng như ảnh, chủ nhà dễ chịu. Điện nước rõ ràng, không phí ẩn.</p>
+      </article>
+      <article class="review">
+        <p><strong>Quốc Bảo</strong> <span class="stars">★★★★☆</span></p>
+        <p>Gần trường, đi bộ 10 phút là tới. Hẻm hơi nhỏ nhưng yên tĩnh, an ninh tốt.</p>
+      </article>
+    </div>
+    <form class="review-form" id="reviewForm">
+      <input id="reviewText" type="text" placeholder="Viết nhận xét của bạn..." required>
+      <button class="btn" type="submit">Gửi nhận xét</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Bản đồ &amp; khoảng cách tới IUH</h2>
+    <iframe id="roomMap" title="Bản đồ vị trí phòng" width="100%" height="300" style="border:0;border-radius:12px" loading="lazy"
+      src="https://www.google.com/maps?q=Quang+Trung,+G%C3%B2+V%E1%BA%A5p,+TP.HCM&output=embed"></iframe>
+    <div class="distance-list">
+      <span>IUH — 1,2 km • 5 phút xe máy</span>
+      <span>Chợ Gò Vấp — 800 m</span>
+      <span>Trạm xe buýt — 300 m</span>
+    </div>
+    <p class="note">Khoảng cách ước tính theo đường đi thực tế.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tính tổng chi phí mỗi tháng</h2>
+    <div class="cost-row"><span>Tiền phòng</span><strong id="costRoom">3.500.000đ</strong></div>
+    <div class="cost-row"><span>Tiền điện (ước tính)</span><strong>~200.000đ</strong></div>
+    <div class="cost-row"><span>Tiền nước (ước tính)</span><strong>~75.000đ</strong></div>
+    <div class="cost-row"><span>Wifi</span><strong id="costWifi">Miễn phí</strong></div>
+    <div class="cost-row total-row"><span>Tổng ước tính</span><strong id="costTotal">~3.775.000đ/tháng</strong></div>
+    <p class="note">Điện nước ước tính theo mức dùng trung bình 1 tháng.</p>
+  </section>
+
+  <section class="card">
+    <h2>Đặt lịch xem phòng</h2>
+    <form id="bookingForm">
+      <div class="booking-grid">
+        <label>Ngày xem
+          <input id="bookingDate" type="date" value="2026-12-28" required>
+        </label>
+        <label>Giờ xem
+          <input id="bookingTime" type="time" value="09:00" required>
+        </label>
+      </div>
+      <button class="btn btn-full" type="submit">Đặt lịch xem phòng</button>
+    </form>
+    <p class="message" id="bookingMessage"></p>
+    <p class="note">Chủ nhà xác nhận trong 2 giờ.</p>
+  </section>
+
+  <section class="card">
+    <h2>Báo tin không đúng sự thật</h2>
+    <p>Thấy giá, ảnh hoặc địa chỉ không đúng? Báo cho admin kiểm tra lại.</p>
+    <form id="reportForm">
+      <select id="reportReason" required>
+        <option value="">Chọn lý do</option>
+        <option>Giá không đúng như bài đăng</option>
+        <option>Hình ảnh không giống phòng thật</option>
+        <option>Bắt đặt cọc gấp trước khi xem phòng</option>
+        <option>Không liên lạc được với chủ nhà</option>
+      </select>
+      <button class="btn" type="submit">Gửi báo cáo</button>
+    </form>
+    <p class="message" id="reportMessage"></p>
+  </section>
+
+  <section class="card">
+    <h2>Lịch sử tin &amp; cảnh báo an toàn</h2>
+    <ul class="check-list">
+      <li id="roomPostedDate">Đăng ngày 02/12/2026</li>
+      <li>Giá không đổi từ lúc đăng</li>
+      <li>Chưa từng bị báo cáo</li>
+    </ul>
+    <div class="tag-list">
+      <span>Chủ nhà đã xác minh</span>
+      <span>Không yêu cầu cọc trước</span>
+      <span>Có hợp đồng rõ ràng</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <span class="header__logo">
+            <img class="header__icon" src="../quipage/images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </span>
+          <p>Web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, TP. Hồ Chí Minh.</p>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN HỆ</h4>
+          <span>Hotline hỗ trợ: 0901 234 567</span>
+          <span>Email: hotro@ongtro.vn</span>
+          <span>Địa chỉ: Gần ĐH Công nghiệp TP.HCM, Gò Vấp</span>
+          <span>Giờ hỗ trợ: 8h - 21h hằng ngày</span>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN KẾT NHANH</h4>
+          <a href="../quipage/index.html">Trang chủ</a>
+          <a href="../quipage/danh-sach.html">Danh sách phòng</a>
+          <a href="../datpage/yeu-thich.html">Phòng yêu thích</a>
+          <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+
+<div class="toast" id="toast"></div>
+<script src="../quipage/data.js"></script>
+<script src="script.js"></script>
+    <script src="../quipage/auth.js"></script>
+  </body>
+</html>
