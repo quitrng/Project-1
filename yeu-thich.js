@@ -5,11 +5,6 @@ const elDanhSach = document.getElementById("favList");
 
 const nguoiDung = JSON.parse(localStorage.getItem("nguoiDung") || "null");
 const userId = nguoiDung ? nguoiDung.id : "khach";
-function layNhan(diem) {
-  if (diem >= 75) return "Đáng tin";
-  if (diem >= 50) return "Cần kiểm tra";
-  return "Nguy hiểm";
-}
 
 function tao(tag, lop, chu) {
   const el = document.createElement(tag);
@@ -28,17 +23,6 @@ function veThe(p) {
     img.alt = p.tenPhong;
     anh.append(img);
   }
-
-  let chuNhan = "Cập nhật sau";
-  let lopNhan = "card__label";
-  if (p.trangThai !== "ChoDuyet") {
-    const nhan = layNhan(p.diemTinCay);
-    chuNhan = nhan + " · " + p.diemTinCay + " điểm";
-    if (nhan === "Đáng tin") lopNhan += " card__label--ok";
-    if (nhan === "Cần kiểm tra") lopNhan += " card__label--warn";
-    if (nhan === "Nguy hiểm") lopNhan += " card__label--bad";
-  }
-  anh.append(tao("span", lopNhan, chuNhan));
 
   const than = tao("div", "card__body");
   than.append(tao("h3", "card__title", p.tenPhong));
@@ -84,9 +68,12 @@ function ve() {
   for (let i = 0; i < yeuThich.length; i++) {
     if (yeuThich[i].userId !== userId) continue;
 
-    const p = phong.find(function (x) {
-      return x.id === yeuThich[i].phongId;
-    });
+    let p = null;
+    for (let j = 0; j < phong.length; j++) {
+      if (phong[j].id === yeuThich[i].phongId) {
+        p = phong[j];
+      }
+    }
     if (p) {
       elDanhSach.append(veThe(p));
       soTin++;
