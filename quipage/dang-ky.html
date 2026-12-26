@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký - Ong Trọ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header__left">
+        <a class="header__logo" href="index.html">
+          <img class="header__icon" src="images/logo.svg" alt="logo" />
+          <span>ONG TRỌ</span>
+        </a>
+        <nav>
+          <a class="nav__active" href="index.html">Trang chủ</a>
+          <a href="danh-sach.html">Danh sách phòng</a>
+          <a href="../datpage/yeu-thich.html">Yêu thích</a>
+          <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </nav>
+      </div>
+      <div class="header__right">
+        <a class="header__heart" href="../datpage/yeu-thich.html">
+          <img src="images/heart.svg" alt="Yêu thích" />
+        </a>
+        <a class="header__button container" href="danh-sach.html">
+          <span>Tìm phòng</span></a
+        >
+        <a
+          class="header__button header__button--light container"
+          href="dang-ky.html"
+        >
+          <span>Đăng ký</span>
+        </a>
+        <a
+          class="header__button header__button--light container"
+          href="dang-nhap.html"
+          ><span>Đăng nhập</span></a
+        >
+      </div>
+    </header>
+    <section class="page4">
+      <form class="page4__box" id="registerForm">
+        <a class="page4__logo" href="index.html">
+          <img src="images/logo.svg" alt="logo" />
+          <span>ONG TRỌ</span>
+        </a>
+        <h1>Đăng ký tài khoản</h1>
+        <p class="page4__desc">
+          Tạo tài khoản người thuê để tìm phòng, lưu phòng và nhận xét.
+        </p>
+
+        <div class="page4__field">
+          <label for="nameInput">Họ tên *</label>
+          <input
+            id="nameInput"
+            type="text"
+            placeholder="Ví dụ: Nguyễn Văn A"
+          />
+        </div>
+
+        <div class="page4__field">
+          <label for="phoneInput">Số điện thoại *</label>
+          <input id="phoneInput" type="tel" placeholder="09xx xxx xxx" />
+        </div>
+
+        <div class="page4__field">
+          <label for="passwordInput">Mật khẩu *</label>
+          <input
+            id="passwordInput"
+            type="password"
+            placeholder="Ít nhất 6 ký tự"
+          />
+        </div>
+
+        <button class="page4__button container" type="submit">
+          <span>Tạo tài khoản</span>
+        </button>
+        <p class="page4__message" id="authMessage"></p>
+        <p class="page4__link">
+          Đã có tài khoản? <a href="dang-nhap.html">Đăng nhập</a>
+        </p>
+      </form>
+      <a class="page4__back" href="index.html">← Về trang chủ</a>
+    </section>
+    <footer>
+      <div class="footer__top">
+        <div class="footer__left">
+          <span class="header__logo">
+            <img class="header__icon" src="images/logo.svg" alt="logo" />
+            <span>ONG TRỌ</span>
+          </span>
+          <p>Web tìm phòng trọ cho sinh viên IUH ở Gò Vấp, TP. Hồ Chí Minh.</p>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN HỆ</h4>
+          <span>Hotline hỗ trợ: 0901 234 567</span>
+          <span>Email: hotro@ongtro.vn</span>
+          <span>Địa chỉ: Gần ĐH Công nghiệp TP.HCM, Gò Vấp</span>
+          <span>Giờ hỗ trợ: 8h - 21h hằng ngày</span>
+        </div>
+        <div class="footer__column">
+          <h4>LIÊN KẾT NHANH</h4>
+          <a href="index.html">Trang chủ</a>
+          <a href="danh-sach.html">Danh sách phòng</a>
+          <a href="../datpage/yeu-thich.html">Phòng yêu thích</a>
+          <a href="../datpage/chong-lua-coc.html">Chống lừa cọc</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright © 2026 Ong Trọ</span>
+      </div>
+    </footer>
+    <script src="user.js"></script>
+      <script src="auth.js"></script>
+  </body>
+</html>
