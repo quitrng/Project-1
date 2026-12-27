@@ -33,19 +33,16 @@ showPhoneBtn.addEventListener("click", function () {
 const reviewForm = document.getElementById("reviewForm");
 const reviewList = document.getElementById("reviewList");
 
-function addReview(text, rating) {
+function addReview(text, rating, tenNguoiViet) {
   const article = document.createElement("article");
   article.className = "review";
   const title = document.createElement("p");
   const name = document.createElement("strong");
-  name.textContent = "Bạn";
+  name.textContent = tenNguoiViet || "Bạn";
   const stars = document.createElement("span");
   if (rating) {
     stars.className = "stars";
     stars.textContent = " " + "★".repeat(rating) + "☆".repeat(5 - rating);
-  } else {
-    stars.className = "stars unverified";
-    stars.textContent = " Chưa kiểm chứng";
   }
   title.appendChild(name);
   title.appendChild(stars);
@@ -56,30 +53,58 @@ function addReview(text, rating) {
   reviewList.appendChild(article);
 }
 
+var idPhongHienTai = "";
+if (window.location.search.indexOf("id=") !== -1) {
+  idPhongHienTai = window.location.search.split("id=")[1];
+}
 const savedReviews = JSON.parse(localStorage.getItem("reviews") || "[]");
-savedReviews.forEach(function (text) {
-  addReview(text);
+savedReviews.forEach(function (muc) {
+  if (typeof muc !== "string" && String(muc.phongId) === String(idPhongHienTai)) {
+    addReview(muc.text, null, muc.ten);
+  }
 });
+if (reviewList.querySelector(".review") !== null) {
+  document.getElementById("reviewEmpty").hidden = true;
+}
 
 reviewForm.addEventListener("submit", function (event) {
   event.preventDefault();
   const input = document.getElementById("reviewText");
   const text = input.value.trim();
-  if (text === "") {
+  const nguoiDung = JSON.parse(localStorage.getItem("nguoiDung") || "null");
+  if (nguoiDung === null) {
+    showToast("Đăng nhập rồi mới viết nhận xét được");
+    window.location.href = "../quipage/dang-nhap.html";
     return;
   }
-  addReview(text);
-  savedReviews.push(text);
+  if (text.length < 5) {
+    showToast("Nhận xét ngắn quá, viết rõ hơn chút nha");
+    return;
+  }
+  addReview(text, null, nguoiDung.ten);
+  savedReviews.push({ phongId: idPhongHienTai, ten: nguoiDung.ten, text: text });
+  document.getElementById("reviewEmpty").hidden = true;
   localStorage.setItem("reviews", JSON.stringify(savedReviews));
   reviewForm.reset();
   showToast("Đã gửi nhận xét");
 });
 
 const bookingForm = document.getElementById("bookingForm");
+var ngayMai = new Date();
+ngayMai.setDate(ngayMai.getDate() + 1);
+document.getElementById("bookingDate").value = ngayMai.toISOString().slice(0, 10);
+document.getElementById("bookingDate").min = new Date().toISOString().slice(0, 10);
 const bookingMessage = document.getElementById("bookingMessage");
 
 bookingForm.addEventListener("submit", function (event) {
   event.preventDefault();
+  const ngayChon = document.getElementById("bookingDate").value;
+  const homNay = new Date();
+  homNay.setHours(0, 0, 0, 0);
+  if (new Date(ngayChon) < homNay) {
+    bookingMessage.textContent = "Ngày xem phòng không được ở quá khứ.";
+    return;
+  }
   const booking = {
     phongId: idPhong,
     date: document.getElementById("bookingDate").value,
@@ -89,11 +114,12 @@ bookingForm.addEventListener("submit", function (event) {
   if (!Array.isArray(danhSachLich)) danhSachLich = [danhSachLich];
   danhSachLich.push(booking);
   localStorage.setItem("booking", JSON.stringify(danhSachLich));
-  bookingMessage.textContent = "Đã lưu lịch xem phòng vào " + booking.date + " lúc " + booking.time + ".";
+  var phanNgay = booking.date.split("-");
+  bookingMessage.textContent = "Đã lưu lịch xem phòng vào " + phanNgay[2] + "/" + phanNgay[1] + "/" + phanNgay[0] + " lúc " + booking.time + ".";
   showToast("Đặt lịch xem phòng thành công");
 });
 
-var duongDan = window.location.search; // ví dụ: "?id=2"
+var duongDan = window.location.search;
 var idPhong = "";
 if (duongDan.indexOf("id=") !== -1) {
   idPhong = duongDan.split("id=")[1];
@@ -160,11 +186,15 @@ if (idPhong !== "") {
     document.title = "ONG TRỌ - " + phongChon.ten;
     document.getElementById("roomWifi").textContent = phongChon.phiWifi;
     document.getElementById("roomDistance").textContent = phongChon.khoangCach;
+    document.getElementById("distanceIUH").textContent = "Cách IUH " + phongChon.khoangCach;
     document.getElementById("roomDesc").textContent = phongChon.moTa;
     if (phongChon.anh && phongChon.anh.length > 0) {
       document.getElementById("roomPhoto").src = phongChon.anh[0];
       document.getElementById("photoCount").textContent =
         "▣ 1/" + phongChon.anh.length;
+      if (phongChon.anh.length === 1) {
+        document.querySelector(".thumbs").style.display = "none";
+      }
       var cacNutAnh = document.querySelectorAll(".thumb");
       for (var m = 0; m < cacNutAnh.length; m++) {
         if (m >= phongChon.anh.length) {
@@ -191,10 +221,6 @@ if (idPhong !== "") {
     document.getElementById("costWifi").textContent = phongChon.phiWifi;
     document.getElementById("costTotal").textContent =
       "~" + (phongChon.gia + 200000 + 75000 + tienWifi).toLocaleString("vi-VN") + "đ/tháng";
-    if (phongChon.ngayDang) {
-      document.getElementById("roomPostedDate").textContent =
-        "Đăng ngày " + new Date(phongChon.ngayDang).toLocaleDateString("vi-VN");
-    }
     document.getElementById("roomMap").src =
       "https://www.google.com/maps?q=" + encodeURIComponent(phongChon.diaChi) + "&output=embed";
 
@@ -212,12 +238,29 @@ if (idPhong !== "") {
 var reportForm = document.getElementById("reportForm");
 reportForm.onsubmit = function (event) {
   event.preventDefault();
+  var nguoiDung = JSON.parse(localStorage.getItem("nguoiDung") || "null");
+  if (nguoiDung === null) {
+    document.getElementById("reportMessage").textContent =
+      "Đăng nhập rồi mới gửi báo cáo được.";
+    window.location.href = "../quipage/dang-nhap.html";
+    return;
+  }
   var lyDo = document.getElementById("reportReason").value;
   var danhSachBao = JSON.parse(localStorage.getItem("baoTin") || "[]");
+  for (var i = 0; i < danhSachBao.length; i++) {
+    if (String(danhSachBao[i].phongId) === String(idPhong) &&
+        danhSachBao[i].lyDo === lyDo &&
+        danhSachBao[i].nguoiBao === nguoiDung.id) {
+      document.getElementById("reportMessage").textContent =
+        "Bạn đã báo cáo lý do này rồi, admin đang kiểm tra.";
+      return;
+    }
+  }
   danhSachBao.push({
     phongId: idPhong,
     lyDo: lyDo,
-    ngayBao: new Date().toLocaleDateString("vi-VN")
+    nguoiBao: nguoiDung.id,
+    thoiGian: Date.now()
   });
   localStorage.setItem("baoTin", JSON.stringify(danhSachBao));
   document.getElementById("reportMessage").textContent =

@@ -92,7 +92,7 @@ anhDaChon = anhMau;
 veAnh();
 demKyTu.textContent = moTa.value.length + "/500";
 
-var idDangSua = ""; 
+var idDangSua = "";
 
 var danhSachBaiAdmin = [];
 
@@ -125,6 +125,12 @@ function veBaiDaDang() {
     var ten = document.createElement("span");
     ten.textContent = bai.tenPhong + " — " + String(bai.gia).replace(".", ",") + " triệu";
     dong.appendChild(ten);
+
+    var nutXem = document.createElement("a");
+    nutXem.className = "btn btn-light";
+    nutXem.textContent = "Xem bài";
+    nutXem.href = "../longpage/noi-dung-phong.html?id=" + bai.id;
+    dong.appendChild(nutXem);
 
     var nutSua = document.createElement("button");
     nutSua.type = "button";
@@ -167,14 +173,15 @@ function suaBai(id) {
       document.getElementById("postArea").value = bai.dienTich;
       document.getElementById("postPhone").value = bai.sdtChuNha;
       document.getElementById("postWifi").value = bai.phiWifi;
-      document.getElementById("postElectric").value = bai.phiDien;
-      document.getElementById("postWater").value = bai.phiNuoc;
-      document.getElementById("postParking").value = bai.phiGiuXe;
+      document.getElementById("postElectric").value = String(bai.phiDien).replace(/[^0-9]/g, "");
+      document.getElementById("postWater").value = String(bai.phiNuoc).replace(/[^0-9]/g, "");
+      document.getElementById("postParking").value = String(bai.phiGiuXe).replace(/[^0-9]/g, "");
       moTa.value = bai.moTa;
       demKyTu.textContent = moTa.value.length + "/500";
       anhDaChon = bai.anh;
       veAnh();
       document.querySelector(".btn--submit").textContent = "Lưu thay đổi";
+      document.getElementById("cancelEdit").hidden = false;
       window.scrollTo(0, 0);
     }
   }
@@ -207,15 +214,54 @@ form.addEventListener("submit", function (e) {
     return;
   }
 
+  if (giaTri("postName").length < 10) {
+    alert("Tên phòng ngắn quá, ghi rõ tên phòng và đặc điểm chính.");
+    return;
+  }
+  if (giaTri("postAddress").length < 5) {
+    alert("Địa chỉ ngắn quá, ghi rõ số nhà và tên đường.");
+    return;
+  }
+  if (moTa.value.trim().length < 20) {
+    alert("Mô tả ngắn quá, viết ít nhất 20 ký tự.");
+    return;
+  }
+  if (!/^[0-9]+$/.test(giaTri("postPrice"))) {
+    alert("Giá thuê chỉ nhập số, không ghi chữ hay ký tự lạ.");
+    return;
+  }
+  var giaThue = Number(giaTri("postPrice"));
+  var dienTich = Number(giaTri("postArea"));
+  if (giaThue < 100000 || giaThue > 20000000) {
+    alert("Giá thuê phải từ 100.000đ đến 20.000.000đ/tháng.");
+    return;
+  }
+  if (dienTich < 5 || dienTich > 100) {
+    alert("Diện tích phải từ 5 đến 100 m².");
+    return;
+  }
+
+  var cacPhi = [giaTri("postElectric"), giaTri("postWater"), giaTri("postParking")];
+  for (var k = 0; k < cacPhi.length; k++) {
+    if (cacPhi[k] !== "" && !/^[0-9]+$/.test(cacPhi[k])) {
+      alert("Phí điện, nước, giữ xe chỉ nhập số, đơn vị đã ghi sẵn ở nhãn ô.");
+      return;
+    }
+  }
+
   if (anhDaChon.length === 0) {
     hienLoi("Cần ít nhất 1 ảnh thật của phòng.");
     return;
   }
 
   const phiWifi = giaTri("postWifi");
-  const phiDien = giaTri("postElectric");
-  const phiNuoc = giaTri("postWater");
-  const phiGiuXe = giaTri("postParking");
+  function dinhDangPhi(so, donVi) {
+    if (so === "") return "";
+    return Number(so).toLocaleString("vi-VN") + donVi;
+  }
+  const phiDien = dinhDangPhi(giaTri("postElectric"), "đ/kWh");
+  const phiNuoc = dinhDangPhi(giaTri("postWater"), "đ/người");
+  const phiGiuXe = dinhDangPhi(giaTri("postParking"), "đ/xe");
 
   const gia = Math.round(Number(giaTri("postPrice")) / 10000) / 100;
 
@@ -227,7 +273,7 @@ form.addEventListener("submit", function (e) {
     gia: gia,
     dienTich: Number(giaTri("postArea")),
     anh: anhDaChon,  
-    trangThai: "DaDuyet", // admin đăng sau khi ký hợp đồng kiểm chứng với chủ trọ
+    trangThai: "DaDuyet",
 
     sdtChuNha: sdt,
     phiWifi: phiWifi,
@@ -256,8 +302,42 @@ form.addEventListener("submit", function (e) {
     return;
   }
 
-  window.location.href = "../quipage/danh-sach.html";
+  document.getElementById("adminMessage").textContent =
+    idDangSua !== "" ? "Đã lưu thay đổi. Bấm Xem bài ở danh sách dưới để kiểm tra."
+                     : "Đã đăng bài. Bài hiện ở đầu trang danh sách phòng.";
+  idDangSua = "";
+  document.querySelector(".btn--submit").textContent = "Đăng tin";
+  document.getElementById("cancelEdit").hidden = true;
+  taiBaiDaDang();
 });
+
+function tenPhongTheoId(id) {
+  for (var i = 0; i < rooms.length; i++) {
+    if (String(rooms[i].id) === String(id)) return rooms[i].ten;
+  }
+  var phongDang = JSON.parse(localStorage.getItem("phong") || "[]");
+  for (var j = 0; j < phongDang.length; j++) {
+    if (String(phongDang[j].id) === String(id)) return phongDang[j].tenPhong;
+  }
+  return "Phòng trọ";
+}
+
+function taoThe(tieuDe, noiDung) {
+  var the = document.createElement("div");
+  the.style.border = "1px solid #fed7aa";
+  the.style.borderRadius = "10px";
+  the.style.padding = "12px 14px";
+  the.style.marginBottom = "10px";
+  the.style.background = "#fff7ed";
+  var dong1 = document.createElement("p");
+  dong1.style.fontWeight = "700";
+  dong1.textContent = tieuDe;
+  var dong2 = document.createElement("p");
+  dong2.textContent = noiDung;
+  the.appendChild(dong1);
+  the.appendChild(dong2);
+  return the;
+}
 
 function veBaoCao() {
   var hop = document.getElementById("reportList");
@@ -268,13 +348,14 @@ function veBaoCao() {
     return;
   }
   for (var i = 0; i < danhSach.length; i++) {
-    var dong = document.createElement("p");
-    dong.textContent =
-      "Phòng " + danhSach[i].phongId + ": " + danhSach[i].lyDo +
-      " (" + new Date(danhSach[i].thoiGian).toLocaleString("vi-VN") + ") ";
+    var the = taoThe(
+      tenPhongTheoId(danhSach[i].phongId),
+      "Trạng thái: Chưa xử lý · Lý do: " + danhSach[i].lyDo + " · " +
+        new Date(danhSach[i].thoiGian).toLocaleString("vi-VN")
+    );
     var nutXoa = document.createElement("button");
     nutXoa.type = "button";
-    nutXoa.textContent = "Đã xử lý";
+    nutXoa.textContent = "Đánh dấu đã xử lý";
     nutXoa.setAttribute("data-so", i);
     nutXoa.onclick = function () {
       var ds = JSON.parse(localStorage.getItem("baoTin") || "[]");
@@ -282,8 +363,8 @@ function veBaoCao() {
       localStorage.setItem("baoTin", JSON.stringify(ds));
       veBaoCao();
     };
-    dong.appendChild(nutXoa);
-    hop.appendChild(dong);
+    the.appendChild(nutXoa);
+    hop.appendChild(the);
   }
 }
 
@@ -297,13 +378,31 @@ function veLichXem() {
     return;
   }
   for (var i = 0; i < danhSach.length; i++) {
-    var dong = document.createElement("p");
-    dong.textContent =
-      "Phòng " + (danhSach[i].phongId || "") + ": xem ngày " +
-      danhSach[i].date + " lúc " + danhSach[i].time;
-    hop.appendChild(dong);
+    var ngay = danhSach[i].date.split("-");
+    var the = taoThe(
+      tenPhongTheoId(danhSach[i].phongId),
+      "Xem phòng ngày " + ngay[2] + "/" + ngay[1] + "/" + ngay[0] +
+        " lúc " + danhSach[i].time
+    );
+    var nutXoaLich = document.createElement("button");
+    nutXoaLich.type = "button";
+    nutXoaLich.textContent = "Xóa lịch";
+    nutXoaLich.setAttribute("data-so", i);
+    nutXoaLich.onclick = function () {
+      var ds = JSON.parse(localStorage.getItem("booking") || "[]");
+      if (!Array.isArray(ds)) ds = [ds];
+      ds.splice(Number(this.getAttribute("data-so")), 1);
+      localStorage.setItem("booking", JSON.stringify(ds));
+      veLichXem();
+    };
+    the.appendChild(nutXoaLich);
+    hop.appendChild(the);
   }
 }
 
 veBaoCao();
 veLichXem();
+
+document.getElementById("cancelEdit").onclick = function () {
+  window.location.reload();
+};

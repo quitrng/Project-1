@@ -145,15 +145,6 @@ nav a:hover {
   color: var(--text-head);
 }
 
-.header__bell {
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.header__bell:hover {
-  transform: scale(1.15);
-  opacity: 0.8;
-}
-
 .header__button {
   transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
 }

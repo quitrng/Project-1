@@ -15,7 +15,7 @@ function handleAuth(event, successMessage) {
   const phoneInput = document.getElementById("phoneInput");
   const passwordInput = document.getElementById("passwordInput");
 
-  if (countText(phoneInput.value) !== 10 || phoneInput.value[0] !== "0") {
+  if (!/^0[0-9]{9}$/.test(phoneInput.value)) {
     authMessage.textContent = "Số điện thoại phải đủ 10 số và bắt đầu bằng 0.";
     return;
   }
@@ -39,7 +39,11 @@ function handleAuth(event, successMessage) {
       return;
     }
     const nameInput = document.getElementById("nameInput");
-    tenNguoiDung = nameInput ? nameInput.value : "";
+    tenNguoiDung = nameInput ? nameInput.value.trim() : "";
+    if (!/^[A-Za-zÀ-ỹ]+( [A-Za-zÀ-ỹ]+)+$/.test(tenNguoiDung)) {
+      authMessage.textContent = "Họ tên chỉ gồm chữ cái, không có số hay ký tự đặc biệt.";
+      return;
+    }
     accounts.push({
       ten: tenNguoiDung,
       soDienThoai: phoneInput.value,

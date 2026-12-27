@@ -64,13 +64,11 @@
     </div>
     <p class="address" id="roomAddress">Địa chỉ: Hẻm 12 đường Quang Trung, phường Hạnh Thông, Gò Vấp, TP.HCM</p>
     <div class="info-grid">
-      <div><span>Diện tích</span><strong id="roomArea">25m²</strong></div>
+      <div><span>Diện tích</span><strong id="roomArea">22m²</strong></div>
       <div><span>Điện</span><strong id="roomElectric">3.500đ/kWh</strong></div>
-      <div><span>Nước</span><strong id="roomWater">25.000đ/m³</strong></div>
-      <div><span>Tiền cọc</span><strong>1 tháng</strong></div>
+      <div><span>Nước</span><strong id="roomWater">25.000đ/người</strong></div>
       <div><span>Wifi</span><strong id="roomWifi">Miễn phí</strong></div>
       <div><span>Cách IUH</span><strong id="roomDistance">0,8 km</strong></div>
-      <div><span>Ở được</span><strong>2–3 người</strong></div>
     </div>
     
   </section>
@@ -78,17 +76,6 @@
   <section class="card">
     <h2>Mô tả phòng</h2>
     <p id="roomDesc">Phòng thoáng mát, có sẵn giường, tủ quần áo, bàn học. Khu vực yên tĩnh, gần IUH, giờ giấc tự do.</p>
-  </section>
-
-  <section class="card">
-    <h2>Kiểm chứng tin đăng</h2>
-    <ul class="check-list">
-      <li>Ảnh chụp thật — không dùng ảnh mạng.</li>
-      <li>Địa chỉ có thật — đã kiểm tra trên bản đồ.</li>
-      <li>Giá không đổi khi ký hợp đồng.</li>
-    </ul>
-    <p class="feedback-title">Phản hồi kiểm chứng:</p>
-    <p class="feedback">“Đã có sinh viên tới xem và xác nhận phòng đúng như ảnh, ngày 05/12/2026.” — Đội kiểm chứng</p>
   </section>
 
   <section class="phone-box">
@@ -100,14 +87,7 @@
   <section class="card">
     <h2>Nhận xét từ sinh viên đã thuê</h2>
     <div class="review-grid" id="reviewList">
-      <article class="review">
-        <p><strong>Minh Anh</strong> <span class="stars">★★★★★</span></p>
-        <p>Phòng sạch sẽ, đúng như ảnh, chủ nhà dễ chịu. Điện nước rõ ràng, không phí ẩn.</p>
-      </article>
-      <article class="review">
-        <p><strong>Quốc Bảo</strong> <span class="stars">★★★★☆</span></p>
-        <p>Gần trường, đi bộ 10 phút là tới. Hẻm hơi nhỏ nhưng yên tĩnh, an ninh tốt.</p>
-      </article>
+      <p id="reviewEmpty">Chưa có nhận xét nào cho phòng này.</p>
     </div>
     <form class="review-form" id="reviewForm">
       <input id="reviewText" type="text" placeholder="Viết nhận xét của bạn..." required>
@@ -120,20 +100,17 @@
     <iframe id="roomMap" title="Bản đồ vị trí phòng" width="100%" height="300" style="border:0;border-radius:12px" loading="lazy"
       src="https://www.google.com/maps?q=Quang+Trung,+G%C3%B2+V%E1%BA%A5p,+TP.HCM&output=embed"></iframe>
     <div class="distance-list">
-      <span>IUH — 1,2 km • 5 phút xe máy</span>
-      <span>Chợ Gò Vấp — 800 m</span>
-      <span>Trạm xe buýt — 300 m</span>
+      <span id="distanceIUH">Cách IUH 0,8 km</span>
     </div>
-    <p class="note">Khoảng cách ước tính theo đường đi thực tế.</p>
   </section>
 
   <section class="card">
     <h2>Tính tổng chi phí mỗi tháng</h2>
-    <div class="cost-row"><span>Tiền phòng</span><strong id="costRoom">3.500.000đ</strong></div>
+    <div class="cost-row"><span>Tiền phòng</span><strong id="costRoom">3.000.000đ</strong></div>
     <div class="cost-row"><span>Tiền điện (ước tính)</span><strong>~200.000đ</strong></div>
     <div class="cost-row"><span>Tiền nước (ước tính)</span><strong>~75.000đ</strong></div>
     <div class="cost-row"><span>Wifi</span><strong id="costWifi">Miễn phí</strong></div>
-    <div class="cost-row total-row"><span>Tổng ước tính</span><strong id="costTotal">~3.775.000đ/tháng</strong></div>
+    <div class="cost-row total-row"><span>Tổng ước tính</span><strong id="costTotal">~3.275.000đ/tháng</strong></div>
     <p class="note">Điện nước ước tính theo mức dùng trung bình 1 tháng.</p>
   </section>
 
@@ -151,7 +128,6 @@
       <button class="btn btn-full" type="submit">Đặt lịch xem phòng</button>
     </form>
     <p class="message" id="bookingMessage"></p>
-    <p class="note">Chủ nhà xác nhận trong 2 giờ.</p>
   </section>
 
   <section class="card">
@@ -168,20 +144,6 @@
       <button class="btn" type="submit">Gửi báo cáo</button>
     </form>
     <p class="message" id="reportMessage"></p>
-  </section>
-
-  <section class="card">
-    <h2>Lịch sử tin &amp; cảnh báo an toàn</h2>
-    <ul class="check-list">
-      <li id="roomPostedDate">Đăng ngày 02/12/2026</li>
-      <li>Giá không đổi từ lúc đăng</li>
-      <li>Chưa từng bị báo cáo</li>
-    </ul>
-    <div class="tag-list">
-      <span>Chủ nhà đã xác minh</span>
-      <span>Không yêu cầu cọc trước</span>
-      <span>Có hợp đồng rõ ràng</span>
-    </div>
   </section>
 </main>
 

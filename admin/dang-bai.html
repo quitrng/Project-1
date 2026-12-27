@@ -22,7 +22,7 @@
         </div>
         <div class="header__right">
           <span style="font-weight:700;color:var(--main-color)">Trang quản trị</span>
-          <a class="header__button header__center" href="../quipage/index.html">
+          <a class="header__button header__center" style="white-space:nowrap" href="../quipage/index.html">
             <span>Xem trang web</span></a
           >
         </div>
@@ -75,7 +75,8 @@
                 id="postPrice"
                 name="gia"
                 type="number"
-                min="0"
+                min="100000"
+                max="20000000"
                 step="1000"
                 value="3200000" placeholder="3.000.000"
                 required
@@ -103,7 +104,7 @@
               />
             </div>
             <div class="field">
-              <label for="postWifi">Phí wifi</label>
+              <label for="postWifi">Phí wifi (đ/tháng)</label>
               <select id="postWifi" name="phiWifi">
                 <option selected>Miễn phí</option>
                 <option>80.000đ/phòng</option>
@@ -112,30 +113,30 @@
               </select>
             </div>
             <div class="field">
-              <label for="postElectric">Phí điện</label>
+              <label for="postElectric">Phí điện (đ/kWh)</label>
               <input
                 id="postElectric"
                 name="phiDien"
-                type="text"
-                value="3.500đ/kWh" placeholder="3.500đ/kWh"
+                type="number" min="0" max="100000" step="500"
+                value="3500" placeholder="3500"
               />
             </div>
             <div class="field">
-              <label for="postWater">Phí nước</label>
+              <label for="postWater">Phí nước (đ/người/tháng)</label>
               <input
                 id="postWater"
                 name="phiNuoc"
-                type="text"
-                value="25.000đ/người" placeholder="50.000đ/người"
+                type="number" min="0" max="300000" step="500"
+                value="25000" placeholder="25000"
               />
             </div>
             <div class="field">
-              <label for="postParking">Phí giữ xe</label>
+              <label for="postParking">Phí giữ xe (đ/xe/tháng)</label>
               <input
                 id="postParking"
                 name="phiGiuXe"
-                type="text"
-                value="100.000đ/xe" placeholder="100.000đ/xe"
+                type="number" min="0" max="500000" step="500"
+                value="100000" placeholder="100000"
               />
             </div>
             <div class="field field--full">
@@ -182,6 +183,10 @@
               <button class="btn btn--primary btn--submit" type="submit">
                 Đăng tin
               </button>
+              <button class="btn" type="button" id="cancelEdit" hidden>
+                Hủy sửa
+              </button>
+              <p class="form-card__sub" id="adminMessage"></p>
             </div>
           </form>
           <h2 style="margin-top:32px">Bài đã đăng</h2>
@@ -226,6 +231,7 @@
         <span>Copyright © 2026 Ong Trọ</span>
       </div>
     </footer>
+    <script src="../quipage/data.js"></script>
     <script src="dang-bai.js"></script>
   </body>
 </html>
