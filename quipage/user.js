@@ -40,6 +40,9 @@ function handleAuth(event, successMessage) {
     }
     const nameInput = document.getElementById("nameInput");
     tenNguoiDung = nameInput ? nameInput.value.trim() : "";
+    tenNguoiDung = tenNguoiDung.toLowerCase().replace(/(^|\s)\S/g, function (chu) {
+      return chu.toUpperCase();
+    });
     if (!/^[A-Za-zÀ-ỹ]+( [A-Za-zÀ-ỹ]+)+$/.test(tenNguoiDung)) {
       authMessage.textContent = "Họ tên chỉ gồm chữ cái, không có số hay ký tự đặc biệt.";
       return;
