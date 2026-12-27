@@ -78,12 +78,6 @@
     <p id="roomDesc">Phòng thoáng mát, có sẵn giường, tủ quần áo, bàn học. Khu vực yên tĩnh, gần IUH, giờ giấc tự do.</p>
   </section>
 
-  <section class="phone-box">
-    <button class="btn btn-full" id="showPhoneBtn" type="button">Xem số chủ nhà</button>
-    <p class="phone" id="phoneText"></p>
-    <p class="warning">Lưu ý: Chỉ liên hệ qua số điện thoại hiển thị. Không chuyển cọc trước khi xem phòng trực tiếp.</p>
-  </section>
-
   <section class="card">
     <h2>Nhận xét từ sinh viên đã thuê</h2>
     <div class="review-grid" id="reviewList">
@@ -118,6 +112,12 @@
     <h2>Đặt lịch xem phòng</h2>
     <form id="bookingForm">
       <div class="booking-grid">
+        <label>Họ tên người đặt
+          <input id="bookingName" type="text" placeholder="Ví dụ: Nguyễn Văn A" maxlength="50" required>
+        </label>
+        <label>Số điện thoại
+          <input id="bookingPhone" type="tel" placeholder="09xx xxx xxx" maxlength="10" required>
+        </label>
         <label>Ngày xem
           <input id="bookingDate" type="date" value="2026-12-28" required>
         </label>

@@ -19,16 +19,6 @@ thumbs.forEach(function (thumb) {
   });
 });
 
-const showPhoneBtn = document.getElementById("showPhoneBtn");
-const phoneText = document.getElementById("phoneText");
-
-showPhoneBtn.addEventListener("click", function () {
-  const ok = confirm("Không chuyển cọc trước khi xem phòng trực tiếp. Bạn vẫn muốn xem số chủ nhà?");
-  if (ok) {
-    phoneText.textContent = "0901 234 567";
-    showToast("Đã hiện số chủ nhà");
-  }
-});
 
 const reviewForm = document.getElementById("reviewForm");
 const reviewList = document.getElementById("reviewList");
@@ -94,6 +84,11 @@ var ngayMai = new Date();
 ngayMai.setDate(ngayMai.getDate() + 1);
 document.getElementById("bookingDate").value = ngayMai.toISOString().slice(0, 10);
 document.getElementById("bookingDate").min = new Date().toISOString().slice(0, 10);
+var nguoiDungDatLich = JSON.parse(localStorage.getItem("nguoiDung") || "null");
+if (nguoiDungDatLich !== null) {
+  document.getElementById("bookingName").value = nguoiDungDatLich.ten || "";
+  document.getElementById("bookingPhone").value = nguoiDungDatLich.id || "";
+}
 const bookingMessage = document.getElementById("bookingMessage");
 
 bookingForm.addEventListener("submit", function (event) {
@@ -105,8 +100,20 @@ bookingForm.addEventListener("submit", function (event) {
     bookingMessage.textContent = "Ngày xem phòng không được ở quá khứ.";
     return;
   }
+  const tenNguoiDat = document.getElementById("bookingName").value.trim();
+  const sdtNguoiDat = document.getElementById("bookingPhone").value.trim();
+  if (!/^[A-Za-zÀ-ỹ]+( [A-Za-zÀ-ỹ]+)+$/.test(tenNguoiDat)) {
+    bookingMessage.textContent = "Họ tên chỉ gồm chữ cái, không có số hay ký tự đặc biệt.";
+    return;
+  }
+  if (!/^0[0-9]{9}$/.test(sdtNguoiDat)) {
+    bookingMessage.textContent = "Số điện thoại phải đủ 10 số và bắt đầu bằng 0.";
+    return;
+  }
   const booking = {
     phongId: idPhong,
+    tenNguoiDat: tenNguoiDat,
+    sdtNguoiDat: sdtNguoiDat,
     date: document.getElementById("bookingDate").value,
     time: document.getElementById("bookingTime").value
   };
@@ -223,15 +230,6 @@ if (idPhong !== "") {
       "~" + (phongChon.gia + 200000 + 75000 + tienWifi).toLocaleString("vi-VN") + "đ/tháng";
     document.getElementById("roomMap").src =
       "https://www.google.com/maps?q=" + encodeURIComponent(phongChon.diaChi) + "&output=embed";
-
-    if (phongChon.sdt !== "") {
-      showPhoneBtn.onclick = function () {
-        var dongY = confirm("Không chuyển cọc trước khi xem phòng trực tiếp. Bạn vẫn muốn xem số chủ nhà?");
-        if (dongY) {
-          phoneText.textContent = phongChon.sdt;
-        }
-      };
-    }
   }
 }
 

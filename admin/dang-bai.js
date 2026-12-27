@@ -382,7 +382,8 @@ function veLichXem() {
     var the = taoThe(
       tenPhongTheoId(danhSach[i].phongId),
       "Xem phòng ngày " + ngay[2] + "/" + ngay[1] + "/" + ngay[0] +
-        " lúc " + danhSach[i].time
+        " lúc " + danhSach[i].time +
+        (danhSach[i].tenNguoiDat ? " · " + danhSach[i].tenNguoiDat + " · " + danhSach[i].sdtNguoiDat : "")
     );
     var nutXoaLich = document.createElement("button");
     nutXoaLich.type = "button";
